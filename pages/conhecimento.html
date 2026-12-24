@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Base de Conhecimento | FsAgente</title>
+
+    <meta name="description"
+        content="Gerencie os conhecimentos utilizados pelos agentes de inteligência artificial do FsAgente.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/conhecimento.css">
+
+  
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../index.html" class="logo sidebar-logo">
+            <span class="logo-icon">F</span>
+            <span>Fs<span class="logo-highlight">Agente</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="empresas.html" class="nav-item">
+                <span class="nav-icon">▣</span>
+                Empresas
+            </a>
+
+            <a href="agentes.html" class="nav-item">
+                <span class="nav-icon">✧</span>
+                Agentes IA
+            </a>
+
+            <a href="conhecimento.html" class="nav-item active">
+                <span class="nav-icon">▤</span>
+                Conhecimento
+            </a>
+
+            <a href="conversas.html" class="nav-item">
+                <span class="nav-icon">▧</span>
+                Conversas
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">SISTEMA</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item">
+                <span class="nav-icon">◷</span>
+                Uso da IA
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                Configurações
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-plan">
+                <span class="plan-icon">✦</span>
+
+                <div>
+                    <strong>FsAgente Platform</strong>
+                    <span>Plano administrativo</span>
+                </div>
+            </div>
+
+            <a href="../login.html" class="logout-button">
+                <span>↪</span>
+                Sair da plataforma
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle"
+                    aria-label="Abrir menu">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="breadcrumb">FsAgente /</span>
+                    <strong>Conhecimento</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span></span>
+                    Sistema operacional
+                </div>
+
+                <button class="notification-button"
+                    aria-label="Notificações">
+                    ♧
+                    <i></i>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrador</strong>
+                        <span>Administração</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="knowledge-welcome">
+
+                <div>
+                    <span class="section-label">
+                        INTELIGÊNCIA ARTIFICIAL
+                    </span>
+
+                    <h1>Base de Conhecimento</h1>
+
+                    <p>
+                        Cadastre informações para ensinar seus agentes
+                        a responderem com precisão sobre cada empresa.
+                    </p>
+                </div>
+
+                <button type="button"
+                    class="knowledge-create-button"
+                    id="openKnowledgeModal">
+
+                    <span>+</span>
+                    Adicionar conhecimento
+
+                </button>
+
+            </section>
+
+            <!-- ESTATÍSTICAS -->
+
+            <section class="knowledge-stats">
+
+                <article class="knowledge-stat-card">
+                    <div class="knowledge-stat-icon purple">▤</div>
+
+                    <div>
+                        <span>Total de documentos</span>
+                        <strong id="totalDocuments">0</strong>
+                    </div>
+                </article>
+
+                <article class="knowledge-stat-card">
+                    <div class="knowledge-stat-icon green">✓</div>
+
+                    <div>
+                        <span>Conteúdos cadastrados</span>
+                        <strong id="totalContents">0</strong>
+                    </div>
+                </article>
+
+                <article class="knowledge-stat-card">
+                    <div class="knowledge-stat-icon orange">✧</div>
+
+                    <div>
+                        <span>Agentes vinculados</span>
+                        <strong id="linkedAgents">0</strong>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- LISTAGEM -->
+
+            <section class="panel knowledge-panel">
+
+                <div class="knowledge-list-header">
+
+                    <div>
+                        <h2>Seus conhecimentos</h2>
+
+                        <p>
+                            Informações utilizadas pelos seus agentes de IA.
+                        </p>
+                    </div>
+
+                    <span class="knowledge-counter" id="knowledgeCounter">
+                        0 documentos
+                    </span>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="knowledge-filters">
+
+                    <div class="knowledge-search">
+                        <span>⌕</span>
+
+                        <input type="search"
+                            id="knowledgeSearch"
+                            placeholder="Pesquisar documentos..."
+                            aria-label="Pesquisar documentos">
+                    </div>
+
+                    <select id="knowledgeCompanyFilter"
+                        aria-label="Filtrar empresa">
+
+                        <option value="all">Todas as empresas</option>
+
+                    </select>
+
+                    <select id="knowledgeAgentFilter"
+                        aria-label="Filtrar agente">
+
+                        <option value="all">Todos os agentes</option>
+
+                    </select>
+
+                </div>
+
+                <!-- TABELA -->
+
+                <div class="knowledge-table-container">
+
+                    <table class="knowledge-table">
+
+                        <thead>
+                            <tr>
+                                <th>DOCUMENTO</th>
+                                <th>EMPRESA</th>
+                                <th>AGENTE</th>
+                                <th>CADASTRADO EM</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="knowledgeTableBody">
+                            <!-- Preenchido pelo JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- ESTADO VAZIO -->
+
+                <div class="knowledge-empty" id="knowledgeEmpty">
+
+                    <div class="knowledge-empty-icon">▤</div>
+
+                    <h3>Nenhum conhecimento cadastrado</h3>
+
+                    <p>
+                        Adicione informações sobre produtos, serviços,
+                        horários, políticas e atendimento da empresa.
+                    </p>
+
+                    <button type="button"
+                        class="knowledge-create-button"
+                        id="emptyKnowledgeButton">
+
+                        + Adicionar primeiro conhecimento
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- INFORMAÇÃO -->
+
+            <section class="knowledge-info-panel">
+
+                <div class="knowledge-info-icon">✦</div>
+
+                <div>
+                    <strong>Ensine seus agentes a conhecerem sua empresa</strong>
+
+                    <p>
+                        Quanto mais informações relevantes você cadastrar,
+                        melhor será a capacidade dos agentes de responder
+                        às perguntas dos clientes com base no conteúdo fornecido.
+                    </p>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>© 2026 FsAgente Platform</span>
+                <span>Inteligência que conecta empresas.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL DE CONHECIMENTO -->
+
+<div class="knowledge-modal" id="knowledgeModal" aria-hidden="true">
+
+    <div class="knowledge-modal-overlay"
+        id="closeKnowledgeOverlay"></div>
+
+    <div class="knowledge-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="knowledgeModalTitle">
+
+        <div class="knowledge-modal-header">
+
+            <div>
+                <span class="section-label">BASE DE CONHECIMENTO</span>
+
+                <h2 id="knowledgeModalTitle">
+                    Adicionar conhecimento
+                </h2>
+
+                <p>
+                    Informe os dados que o agente deverá conhecer.
+                </p>
+            </div>
+
+            <button type="button"
+                class="knowledge-modal-close knowedge-modal-close"
+                id="closeKnowledgeModal"
+                aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <form id="knowledgeForm" class="knowledge-form">
+
+            <input type="hidden" id="knowledgeId">
+
+            <div class="knowledge-form-group">
+
+                <label for="knowledgeTitle">
+                    Título do documento
+                </label>
+
+                <input type="text"
+                    id="knowledgeTitle"
+                    maxlength="150"
+                    placeholder="Ex: Informações sobre produtos"
+                    required>
+
+            </div>
+
+            <div class="knowledge-form-group">
+
+                <label for="knowledgeOrganization">
+                    Empresa vinculada
+                </label>
+
+                <select id="knowledgeOrganization" required>
+                    <option value="">Selecione uma empresa</option>
+                </select>
+
+            </div>
+
+            <div class="knowledge-form-group">
+
+                <label for="knowledgeAgent">
+                    Agente que utilizará este conhecimento
+                </label>
+
+                <select id="knowledgeAgent" required>
+                    <option value="">Selecione um agente</option>
+                </select>
+
+                <small>
+                    O conteúdo ficará vinculado ao agente selecionado.
+                </small>
+
+            </div>
+
+            <div class="knowledge-form-group">
+
+                <label for="knowledgeContent">
+                    Conteúdo do conhecimento
+                </label>
+
+                <textarea id="knowledgeContent"
+                    rows="9"
+                    placeholder="Descreva aqui as informações da empresa..."
+                    required></textarea>
+
+                <small>
+                    Você pode cadastrar produtos, preços, serviços,
+                    horários, regras, perguntas frequentes e muito mais.
+                </small>
+
+            </div>
+
+            <div class="knowledge-form-message"
+                id="knowledgeFormMessage"></div>
+
+            <div class="knowledge-form-footer">
+
+                <button type="button"
+                    class="knowledge-cancel-button"
+                    id="cancelKnowledgeModal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                    class="knowledge-create-button"
+                    id="saveKnowledgeButton">
+                    Salvar conhecimento
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase.js"></script>
+    <script src="../assets/js/dashboard.js" defer></script>
+    <script src="../assets/js/conhecimento.js" defer></script>
+
+</body>
+
+</html>

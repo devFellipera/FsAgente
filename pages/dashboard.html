@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Fs Intelligence</title>
+
+    <meta name="description" content="Painel administrativo da plataforma Fs Intelligence.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- ==================================
+             SIDEBAR
+        =================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="../index.html" class="logo sidebar-logo">
+                <span class="logo-icon">F</span>
+                <span>Fs<span class="logo-highlight">Agente</span></span>
+            </a>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="empresas.html" class="nav-item">
+                    <span class="nav-icon">▣</span>
+                    Empresas
+                </a>
+
+                <a href="agentes.html" class="nav-item">
+                    <span class="nav-icon">✧</span>
+                    Agentes IA
+                </a>
+
+                <a href="conhecimento.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    Conhecimento
+                </a>
+
+                <a href="conversas.html" class="nav-item">
+                    <span class="nav-icon">▧</span>
+                    Conversas
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label">SISTEMA</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    Uso da IA
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    Configurações
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-plan">
+
+                    <span class="plan-icon">✦</span>
+
+                    <div>
+                        <strong>Fs Intelligence</strong>
+                        <span>Painel administrativo</span>
+                    </div>
+
+                </div>
+
+                <button type="button" class="logout-button" id="logoutButton">
+                    <span>↪</span>
+                    Sair da plataforma
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==================================
+             CONTEÚDO PRINCIPAL
+        =================================== -->
+
+        <main class="dashboard-main">
+
+            <!-- TOPBAR -->
+
+            <header class="dashboard-topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Abrir menu"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <span class="breadcrumb">Fs Intelligence /</span>
+                        <strong>Dashboard</strong>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="system-status">
+                        <span></span>
+                        Sistema conectado
+                    </div>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">FS</div>
+
+                        <div class="profile-info">
+                            <strong id="dashboardUserName">Carregando...</strong>
+                            <span id="dashboardUserEmail">Verificando conta...</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==================================
+                 DASHBOARD CONTENT
+            =================================== -->
+
+            <div class="dashboard-content">
+
+                <!-- BOAS-VINDAS -->
+
+                <section class="welcome-section">
+
+                    <div>
+
+                        <span class="section-label">VISÃO GERAL</span>
+
+                        <h1>Painel de controle</h1>
+
+                        <p>
+                            Acompanhe os dados e o desempenho real
+                            da sua plataforma de inteligência artificial.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-date">
+
+                        <span>AMBIENTE</span>
+
+                        <strong>Fs Intelligence Platform</strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     INDICADORES
+                =================================== -->
+
+                <section class="stats-grid">
+
+                    <!-- EMPRESAS -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span>Empresas cadastradas</span>
+
+                            <div class="stat-icon purple">▣</div>
+
+                        </div>
+
+                        <div class="stat-value" id="totalCompanies">
+                            —
+                        </div>
+
+                        <div class="stat-bottom">
+
+                            <span class="stat-description">
+                                Organizações cadastradas
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- AGENTES ATIVOS -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span>Agentes ativos</span>
+
+                            <div class="stat-icon blue">✧</div>
+
+                        </div>
+
+                        <div class="stat-value" id="totalActiveAgents">
+                            —
+                        </div>
+
+                        <div class="stat-bottom">
+
+                            <span class="stat-description">
+                                Assistentes em funcionamento
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CONVERSAS -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span>Total de conversas</span>
+
+                            <div class="stat-icon green">▧</div>
+
+                        </div>
+
+                        <div class="stat-value" id="totalConversations">
+                            —
+                        </div>
+
+                        <div class="stat-bottom">
+
+                            <span class="stat-description">
+                                Atendimentos registrados
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TOKENS -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span>Tokens utilizados</span>
+
+                            <div class="stat-icon orange">◈</div>
+
+                        </div>
+
+                        <div class="stat-value" id="totalTokens">
+                            N/D
+                        </div>
+
+                        <div class="stat-bottom">
+
+                            <span class="stat-description" id="tokensDescription">
+                                Controle de consumo ainda não configurado
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================
+                     GRÁFICO E CONSUMO
+                =================================== -->
+
+                <section class="dashboard-grid">
+
+                    <!-- ATIVIDADE -->
+
+                    <article class="panel usage-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>Atividade da plataforma</h2>
+
+                                <p>
+                                    Volume de conversas ao longo do período
+                                </p>
+
+                            </div>
+
+                            <select class="period-select" id="chartPeriod">
+
+                                <option value="7">
+                                    Últimos 7 dias
+                                </option>
+
+                                <option value="30">
+                                    Últimos 30 dias
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="chart-area">
+
+                            <div class="chart-y-axis">
+
+                                <span>—</span>
+                                <span>—</span>
+                                <span>—</span>
+                                <span>—</span>
+                                <span>0</span>
+
+                            </div>
+
+
+                            <div class="chart-content">
+
+                                <div class="chart-grid-lines">
+
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+
+                                </div>
+
+
+                                <div class="chart-empty" id="chartEmpty">
+
+                                    <span>▥</span>
+
+                                    <strong>Aguardando dados</strong>
+
+                                    <p>
+                                        As conversas registradas aparecerão aqui.
+                                    </p>
+
+                                </div>
+
+
+                                <div
+                                    class="chart-bars"
+                                    id="chartBars"
+                                    hidden
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-labels" id="chartLabels"></div>
+
+                    </article>
+
+
+                    <!-- CONSUMO DE IA -->
+
+                    <article class="panel token-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>Consumo de IA</h2>
+
+                                <p>
+                                    Monitoramento de utilização
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="token-visual">
+
+                            <div class="token-circle">
+
+                                <div>
+
+                                    <strong>N/D</strong>
+
+                                    <span>Tokens</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="token-details">
+
+                            <div>
+
+                                <span>Consumo atual</span>
+
+                                <strong>Não disponível</strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Limite configurado</span>
+
+                                <strong>Não definido</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="token-progress">
+
+                            <div></div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================
+                     EMPRESAS E ATIVIDADES
+                =================================== -->
+
+                <section class="dashboard-grid bottom-grid">
+
+                    <!-- EMPRESAS -->
+
+                    <article class="panel companies-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>Empresas cadastradas</h2>
+
+                                <p>
+                                    Organizações na plataforma
+                                </p>
+
+                            </div>
+
+                            <a href="empresas.html" class="panel-link">
+                                Ver todas →
+                            </a>
+
+                        </div>
+
+
+                        <div
+                            class="company-list"
+                            id="dashboardCompanyList"
+                        >
+
+                            <p class="dashboard-loading">
+                                Carregando empresas...
+                            </p>
+
+                        </div>
+
+
+                        <a href="empresas.html" class="add-company">
+                            + Adicionar empresa
+                        </a>
+
+                    </article>
+
+
+                    <!-- ATIVIDADES -->
+
+                    <article class="panel activity-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h2>Atividades recentes</h2>
+
+                                <p>
+                                    Movimentações registradas
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-empty">
+
+                            <div class="empty-icon">◷</div>
+
+                            <strong>Nenhuma atividade registrada</strong>
+
+                            <p>
+                                Ainda não existe um histórico de atividades
+                                configurado para esta plataforma.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================
+                     AGENTES DE IA
+                =================================== -->
+
+                <section class="panel agents-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>Agentes de inteligência artificial</h2>
+
+                            <p>
+                                Agentes vinculados às empresas cadastradas
+                            </p>
+
+                        </div>
+
+                        <a href="agentes.html" class="panel-link">
+                            Gerenciar agentes →
+                        </a>
+
+                    </div>
+
+
+                    <div class="agents-table-wrapper">
+
+                        <table class="agents-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>AGENTE</th>
+
+                                    <th>EMPRESA</th>
+
+                                    <th>STATUS</th>
+
+                                    <th>CONVERSAS</th>
+
+                                    <th>AÇÃO</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="dashboardAgentsTable">
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Carregando agentes...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     RODAPÉ
+                =================================== -->
+
+                <footer class="dashboard-footer">
+
+                    <span>
+                        © 2026 Fs Intelligence
+                    </span>
+
+                    <span>
+                        Inteligência que conecta empresas.
+                    </span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==================================
+         SCRIPTS
+    =================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../assets/js/supabase.js"></script>
+
+    <script src="../assets/js/dashboard.js" defer></script>
+
+</body>
+</html>

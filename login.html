@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | FsAgente</title>
+
+    <meta name="description" content="Acesse sua plataforma FsAgente.">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    
+
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-header {
+            height: 80px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .login-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-main::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(128, 101, 255, .12);
+            filter: blur(120px);
+            border-radius: 50%;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            position: relative;
+            z-index: 2;
+            background: rgba(17, 21, 34, .95);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+        }
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-brand .logo-icon {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .login-brand h1 {
+            font-size: 25px;
+            letter-spacing: -1px;
+        }
+
+        .login-brand p {
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #dce0ed;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            background: #090c15;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(128, 101, 255, .10);
+        }
+
+        .form-group input::placeholder {
+            color: #646c80;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 60px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 10px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+        }
+
+        .remember input {
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--primary-light);
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-submit {
+            width: 100%;
+            min-height: 49px;
+            border: none;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .login-message {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .login-message.error {
+            display: block;
+            background: rgba(255, 75, 95, .10);
+            border: 1px solid rgba(255, 75, 95, .2);
+            color: #ff8290;
+        }
+
+        .login-message.success {
+            display: block;
+            background: rgba(67, 223, 154, .10);
+            border: 1px solid rgba(67, 223, 154, .2);
+            color: #43df9a;
+        }
+
+        .login-footer {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .login-footer a {
+            color: var(--primary-light);
+        }
+
+        .login-security {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #71798d;
+            font-size: 10px;
+        }
+
+        .login-bottom {
+            padding: 20px;
+            text-align: center;
+            color: #626a7d;
+            font-size: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 23px;
+            }
+
+            .login-header {
+                padding: 0 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <header class="login-header">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">F</span>
+                <span>Fs<span class="logo-highlight">Agente</span></span>
+            </a>
+
+        </header>
+
+
+        <main class="login-main">
+
+            <section class="login-container">
+
+                <div class="login-brand">
+
+                    <div class="logo-icon">F</div>
+
+                    <h1>Bem-vindo de volta</h1>
+
+                    <p>
+                        Entre na sua conta para acessar a plataforma.
+                    </p>
+
+                </div>
+
+
+                <form class="login-form" id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seu@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Senha</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                            >
+                                Mostrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="login-options">
+
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            Manter conectado
+                        </label>
+
+                        <a href="#" class="forgot-password" id="forgotPassword">
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+
+                    <div
+                        class="login-message"
+                        id="loginMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        class="btn-primary login-submit"
+                        id="loginButton"
+                    >
+                        Entrar na plataforma →
+                    </button>
+
+                </form>
+
+
+                <div class="login-footer">
+
+                    Ainda não possui acesso?
+
+                    <a href="mailto:contato@fsagente.com">
+                        Entre em contato
+                    </a>
+
+                </div>
+
+
+                <div class="login-security">
+                    <span>◆</span>
+                    Ambiente protegido
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer class="login-bottom">
+
+            © 2026 FsAgente. Todos os direitos reservados.
+
+        </footer>
+
+    </div>
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="assets/js/supabase.js"></script>
+        <script src="assets/js/auth.js"></script>
+
+        <script>
+            const passwordInput = document.getElementById("password");
+            const togglePassword = document.getElementById("togglePassword");
+
+            togglePassword.addEventListener("click", () => {
+                const showing = passwordInput.type === "text";
+
+                passwordInput.type = showing ? "password" : "text";
+                togglePassword.textContent = showing ? "Mostrar" : "Ocultar";
+            });
+        </script>
+</body>
+</html>
+
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Empresas | FsAgente</title>
+    <meta name="description" content="Gerenciamento de empresas FsAgente">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/empresas.css">
+
+   
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../index.html" class="logo sidebar-logo">
+            <span class="logo-icon">F</span>
+            <span>Fs<span class="logo-highlight">Agente</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="empresas.html" class="nav-item active">
+                <span class="nav-icon">▣</span>
+                Empresas
+            </a>
+
+            <a href="agentes.html" class="nav-item">
+                <span class="nav-icon">✧</span>
+                Agentes IA
+            </a>
+
+            <a href="conhecimento.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                Conhecimento
+            </a>
+
+            <a href="conversas.html" class="nav-item">
+                <span class="nav-icon">▧</span>
+                Conversas
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">SISTEMA</div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item">
+                <span class="nav-icon">◷</span>
+                Uso da IA
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                Configurações
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-plan">
+                <span class="plan-icon">✦</span>
+
+                <div>
+                    <strong>FsAgente Platform</strong>
+                    <span>Plano administrativo</span>
+                </div>
+            </div>
+
+            <a href="../login.html" class="logout-button">
+                <span>↪</span>
+                Sair da plataforma
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="breadcrumb">FsAgente /</span>
+                    <strong>Empresas</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span></span>
+                    Sistema operacional
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrador</strong>
+                        <span>Administração</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+            <!-- CABEÇALHO -->
+
+            <section class="companies-heading">
+
+                <div>
+                    <span class="section-label">GERENCIAMENTO</span>
+
+                    <h1>Empresas</h1>
+
+                    <p>
+                        Gerencie as organizações cadastradas
+                        na plataforma FsAgente.
+                    </p>
+                </div>
+
+                <button type="button" class="btn-primary" id="newCompanyBtn">
+                    + Nova empresa
+                </button>
+
+            </section>
+
+
+            <!-- INDICADORES -->
+
+            <section class="company-stats">
+
+                <article class="company-stat-card">
+                    <span>Total de empresas</span>
+                    <strong id="totalCompanies">0</strong>
+                    <small>Organizações cadastradas</small>
+                </article>
+
+                <article class="company-stat-card">
+                    <span>Empresas ativas</span>
+                    <strong id="activeCompanies">0</strong>
+                    <small>Organizações habilitadas</small>
+                </article>
+
+                <article class="company-stat-card">
+                    <span>Empresas inativas</span>
+                    <strong id="inactiveCompanies">0</strong>
+                    <small>Organizações desativadas</small>
+                </article>
+
+            </section>
+
+
+            <!-- LISTAGEM -->
+
+            <section class="panel companies-management">
+
+                <div class="companies-toolbar">
+
+                    <div>
+                        <h2>Organizações cadastradas</h2>
+                        <p>Consulte e gerencie suas empresas.</p>
+                    </div>
+
+                    <div class="company-filters">
+
+                        <div class="company-search">
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="companySearch"
+                                placeholder="Buscar empresa..."
+                            >
+                        </div>
+
+                        <select id="statusFilter">
+                            <option value="all">Todos os status</option>
+                            <option value="active">Ativas</option>
+                            <option value="inactive">Inativas</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="company-table-wrapper">
+
+                    <table class="company-table">
+
+                        <thead>
+                            <tr>
+                                <th>EMPRESA</th>
+                                <th>CNPJ</th>
+                                <th>SEGMENTO</th>
+                                <th>CONTATO</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="companiesTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="companies-empty" id="companiesEmpty">
+
+                    <div class="empty-company-icon">▣</div>
+
+                    <h3>Nenhuma empresa encontrada</h3>
+
+                    <p>
+                        Cadastre sua primeira organização
+                        para começar a utilizar o FsAgente.
+                    </p>
+
+                <button type="button" class="btn-primary" id="emptyNewCompanyBtn">
+                    + Cadastrar empresa
+                </button>
+
+                </div>
+
+
+                <div class="companies-footer">
+                    <span id="companiesCount">0 empresas cadastradas</span>
+                    <span>FsAgente Platform</span>
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© 2026 FsAgente Platform</span>
+                <span>Inteligência que conecta empresas.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL DE CADASTRO -->
+
+<div class="modal-overlay" id="companyModal">
+
+    <div class="company-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-label">ORGANIZAÇÕES</span>
+                <h2 id="modalTitle">Cadastrar empresa</h2>
+                <p>Preencha os dados da organização.</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeModal">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="companyForm">
+
+            <input type="hidden" id="companyId">
+
+            <div class="form-grid">
+
+                <div class="form-field full">
+                    <label for="companyName">Nome da empresa *</label>
+
+                    <input
+                        type="text"
+                        id="companyName"
+                        placeholder="Ex: Minha empresa"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-field">
+                    <label for="companyCnpj">CNPJ</label>
+
+                    <input
+                        type="text"
+                        id="companyCnpj"
+                        placeholder="00.000.000/0000-00"
+                        maxlength="18"
+                    >
+                </div>
+
+
+                <div class="form-field">
+                    <label for="companySegment">Segmento *</label>
+
+                    <select id="companySegment" required>
+                        <option value="">Selecione</option>
+                        <option value="Alimentação">Alimentação</option>
+                        <option value="Petshop">Petshop</option>
+                        <option value="Comércio">Comércio</option>
+                        <option value="Saúde">Saúde</option>
+                        <option value="Tecnologia">Tecnologia</option>
+                        <option value="Serviços">Serviços</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+
+                <div class="form-field">
+                    <label for="companyEmail">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="companyEmail"
+                        placeholder="contato@empresa.com"
+                        maxlength="150"
+                    >
+                </div>
+
+
+                <div class="form-field">
+                    <label for="companyPhone">Telefone</label>
+
+                    <input
+                        type="tel"
+                        id="companyPhone"
+                        placeholder="(11) 99999-9999"
+                        maxlength="20"
+                    >
+                </div>
+
+
+                <div class="form-field full">
+                    <label for="companyAddress">Endereço</label>
+
+                    <input
+                        type="text"
+                        id="companyAddress"
+                        placeholder="Rua, número, cidade..."
+                        maxlength="200"
+                    >
+                </div>
+
+
+                <div class="form-field full">
+                    <label for="companyDescription">Descrição da empresa</label>
+
+                    <textarea
+                        id="companyDescription"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Descreva brevemente a empresa..."
+                    ></textarea>
+                </div>
+
+
+                <div class="form-field full">
+                    <label for="companyStatus">Status da organização</label>
+
+                    <select id="companyStatus">
+                        <option value="active">Ativa</option>
+                        <option value="inactive">Inativa</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    id="cancelModal"
+                >
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primary" id="saveCompanyBtn">
+                    Salvar empresa
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL DE EXCLUSÃO -->
+
+<div class="modal-overlay" id="deleteModal">
+
+    <div class="delete-modal">
+
+        <div class="delete-icon">!</div>
+
+        <h2>Excluir empresa?</h2>
+
+        <p>
+            Tem certeza que deseja excluir
+            <strong id="deleteCompanyName"></strong>?
+            Esta ação não poderá ser desfeita.
+        </p>
+
+        <div class="modal-actions">
+
+            <button class="btn-cancel" id="cancelDelete">
+                Cancelar
+            </button>
+
+            <button class="btn-danger" id="confirmDelete">
+                Excluir empresa
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            <script src="../assets/js/supabase.js"></script>
+            <script src="../assets/js/empresas.js"></script>
+
+            
+</body>
+</html>
+    
+
+

@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversas | Fs Intelligence</title>
+
+    <meta name="description" content="Central de conversas e atendimentos dos agentes de inteligência artificial Fs Intelligence.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/conversas.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+    <!-- ==================================
+         SIDEBAR
+    =================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                <i>FS</i>
+            </div>
+
+            <div class="sidebar-logo-text">
+                <strong>FS INTELLIGENCE</strong>
+                <span>AI PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section-label">
+            MENU PRINCIPAL
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="empresas.html" class="sidebar-link">
+                <span class="sidebar-icon">▣</span>
+                <span>Empresas</span>
+            </a>
+
+            <a href="agentes.html" class="sidebar-link">
+                <span class="sidebar-icon">✧</span>
+                <span>Agentes IA</span>
+            </a>
+
+            <a href="conhecimento.html" class="sidebar-link">
+                <span class="sidebar-icon">▤</span>
+                <span>Conhecimento</span>
+            </a>
+
+            <a href="conversas.html" class="sidebar-link active">
+                <span class="sidebar-icon">☏</span>
+                <span>Conversas</span>
+                <span class="sidebar-link-indicator"></span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-avatar">FS</div>
+
+                <div class="sidebar-user-info">
+                    <strong id="sidebarUserName">Minha conta</strong>
+                    <span>Administrador</span>
+                </div>
+
+                <button type="button" id="logoutButton" title="Sair">
+                    ↗
+                </button>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================
+         CONTEÚDO PRINCIPAL
+    =================================== -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="menu-toggle" id="menuToggle">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="topbar-label">FS INTELLIGENCE</span>
+                    <h2>Central de conversas</h2>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-status">
+                    <span class="status-indicator"></span>
+                    Sistema conectado
+                </div>
+
+                <div class="topbar-avatar">
+                    FS
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================
+             PÁGINA DE CONVERSAS
+        =================================== -->
+
+        <section class="conversations-page">
+
+            <div class="conversations-welcome">
+
+                <div>
+                    <span class="section-label">
+                        ATENDIMENTO INTELIGENTE
+                    </span>
+
+                    <h1>Conversas</h1>
+
+                    <p>
+                        Acompanhe os atendimentos realizados pelos seus agentes de IA.
+                    </p>
+                </div>
+
+                <div class="conversation-live-status">
+                    <span class="status-indicator"></span>
+                    Monitoramento de atendimentos
+                </div>
+
+            </div>
+
+
+            <!-- ESTATÍSTICAS -->
+
+            <div class="conversation-stats">
+
+                <div class="conversation-stat-card">
+                    <div class="conversation-stat-icon">☏</div>
+
+                    <span>Total de conversas</span>
+
+                    <strong id="totalConversations">0</strong>
+                </div>
+
+                <div class="conversation-stat-card">
+                    <div class="conversation-stat-icon">◷</div>
+
+                    <span>Conversas de hoje</span>
+
+                    <strong id="todayConversations">0</strong>
+                </div>
+
+                <div class="conversation-stat-card">
+                    <div class="conversation-stat-icon">✧</div>
+
+                    <span>Agentes envolvidos</span>
+
+                    <strong id="conversationAgents">0</strong>
+                </div>
+
+                <div class="conversation-stat-card">
+                    <div class="conversation-stat-icon">▤</div>
+
+                    <span>Mensagens registradas</span>
+
+                    <strong id="totalMessages">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 CENTRAL DE ATENDIMENTO
+            =================================== -->
+
+            <div class="conversations-container">
+
+                <!-- LISTA DE CONVERSAS -->
+
+                <section class="conversation-list-panel">
+
+                    <div class="conversation-list-header">
+
+                        <div>
+                            <h2>Atendimentos</h2>
+                            <span id="conversationCounter">
+                                0 conversas
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refreshConversations"
+                            class="conversation-refresh-button"
+                            title="Atualizar conversas"
+                        >
+                            ↻
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="conversation-filters">
+
+                        <input
+                            type="search"
+                            id="conversationSearch"
+                            placeholder="Pesquisar conversa..."
+                            autocomplete="off"
+                        >
+
+                        <select id="conversationCompanyFilter">
+                            <option value="">Todas as empresas</option>
+                        </select>
+
+                        <select id="conversationAgentFilter">
+                            <option value="">Todos os agentes</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- ABAS -->
+
+                    <div class="conversation-tabs">
+
+                        <button
+                            type="button"
+                            class="conversation-tab active"
+                            data-filter="all"
+                        >
+                            Todas
+                        </button>
+
+                        <button
+                            type="button"
+                            class="conversation-tab"
+                            data-filter="today"
+                        >
+                            Hoje
+                        </button>
+
+                    </div>
+
+
+                    <!-- LISTAGEM -->
+
+                    <div
+                        class="conversation-list"
+                        id="conversationList"
+                    >
+
+                        <!-- As conversas serão inseridas pelo JavaScript -->
+
+                    </div>
+
+
+                    <!-- ESTADO VAZIO -->
+
+                    <div
+                        class="conversation-list-empty"
+                        id="conversationListEmpty"
+                    >
+
+                        <div class="conversation-empty-icon">
+                            ☏
+                        </div>
+
+                        <h3>Nenhuma conversa encontrada</h3>
+
+                        <p>
+                            Quando seus agentes começarem a atender clientes,
+                            as conversas aparecerão aqui.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     PAINEL DE MENSAGENS
+                =================================== -->
+
+                <section class="conversation-chat-panel">
+
+                    <!-- ESTADO INICIAL -->
+
+                    <div
+                        class="conversation-chat-empty"
+                        id="conversationChatEmpty"
+                    >
+
+                        <div class="conversation-empty-icon large">
+                            <span>✧</span>
+                        </div>
+
+                        <h2>Central de atendimento</h2>
+
+                        <p>
+                            Selecione uma conversa para visualizar
+                            o histórico de mensagens do cliente
+                            com o agente de IA.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CONVERSA SELECIONADA -->
+
+                    <div
+                        class="conversation-chat-content"
+                        id="conversationChatContent"
+                        style="display: none;"
+                    >
+
+                        <!-- CABEÇALHO DO CHAT -->
+
+                        <div class="conversation-chat-header">
+
+                            <div class="conversation-contact">
+
+                                <div
+                                    class="conversation-contact-avatar"
+                                    id="conversationContactAvatar"
+                                >
+                                    C
+                                </div>
+
+                                <div class="conversation-contact-info">
+
+                                    <h3 id="conversationContactName">
+                                        Visitante
+                                    </h3>
+
+                                    <span id="conversationContactDetails">
+                                        Conversa selecionada
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="conversation-chat-actions">
+
+                                <span
+                                    class="conversation-origin-badge"
+                                    id="conversationOrigin"
+                                >
+                                    Site
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INFORMAÇÕES DO ATENDIMENTO -->
+
+                        <div class="conversation-details">
+
+                            <div>
+                                <span>EMPRESA</span>
+                                <strong id="conversationDetailCompany">-</strong>
+                            </div>
+
+                            <div>
+                                <span>AGENTE IA</span>
+                                <strong id="conversationDetailAgent">-</strong>
+                            </div>
+
+                            <div>
+                                <span>INICIADA EM</span>
+                                <strong id="conversationDetailDate">-</strong>
+                            </div>
+
+                        </div>
+
+
+                        <!-- MENSAGENS -->
+
+                        <div
+                            class="conversation-messages"
+                            id="conversationMessages"
+                        >
+
+                            <!-- Mensagens serão inseridas pelo JavaScript -->
+
+                        </div>
+
+
+                        <!-- RODAPÉ -->
+
+                        <div class="conversation-chat-footer">
+
+                            <span>
+                                <span class="status-indicator"></span>
+                                Histórico de atendimento
+                            </span>
+
+                            <small>
+                                Fs Intelligence
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+            <!-- ==================================
+                SCRIPTS
+            =================================== -->
+
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+            <script src="../assets/js/supabase.js"></script>
+
+            <script src="../assets/js/dashboard.js" defer></script>
+
+            <script src="../assets/js/conversas.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agentes IA | FsAgente</title>
+
+    <meta
+        name="description"
+        content="Gerencie seus agentes de inteligência artificial na plataforma FsAgente."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/agentes.css">
+
+    <script src="../assets/js/dashboard.js" defer></script>
+    <script src="../assets/js/agentes.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="../index.html" class="logo sidebar-logo">
+                <span class="logo-icon">F</span>
+                <span>Fs<span class="logo-highlight">Agente</span></span>
+            </a>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="empresas.html" class="nav-item">
+                    <span class="nav-icon">▣</span>
+                    Empresas
+                </a>
+
+                <a href="agentes.html" class="nav-item active">
+                    <span class="nav-icon">✧</span>
+                    Agentes IA
+                </a>
+
+                <a href="conhecimento.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    Conhecimento
+                </a>
+
+                <a href="conversas.html" class="nav-item">
+                    <span class="nav-icon">▧</span>
+                    Conversas
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label">SISTEMA</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    Uso da IA
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    Configurações
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-plan">
+
+                    <span class="plan-icon">✦</span>
+
+                    <div>
+                        <strong>FsAgente Platform</strong>
+                        <span>Plano administrativo</span>
+                    </div>
+
+                </div>
+
+                <a href="../login.html" class="logout-button">
+                    <span>↪</span>
+                    Sair da plataforma
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="dashboard-main">
+
+            <!-- TOPBAR -->
+
+            <header class="dashboard-topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Abrir menu"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <span class="breadcrumb">FsAgente /</span>
+                        <strong>Agentes IA</strong>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="system-status">
+                        <span></span>
+                        Sistema operacional
+                    </div>
+
+                    <button
+                        class="notification-button"
+                        aria-label="Notificações"
+                    >
+                        ♧
+                        <i></i>
+                    </button>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">A</div>
+
+                        <div class="profile-info">
+                            <strong>Administrador</strong>
+                            <span>Administração</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTEÚDO DOS AGENTES -->
+
+            <div class="dashboard-content">
+
+                <!-- TÍTULO -->
+
+                <section class="agents-welcome">
+
+                    <div>
+                        <span class="section-label">INTELIGÊNCIA ARTIFICIAL</span>
+
+                        <h1>Agentes IA</h1>
+
+                        <p>
+                            Crie, configure e gerencie os assistentes
+                            inteligentes das empresas cadastradas.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="agents-create-button"
+                        id="openAgentModal"
+                    >
+                        <span>+</span>
+                        Criar novo agente
+                    </button>
+
+                </section>
+
+
+                <!-- INDICADORES -->
+
+                <section class="agents-stats">
+
+                    <article class="agent-stat-card">
+
+                        <div class="agent-stat-icon purple">✧</div>
+
+                        <div>
+                            <span>Total de agentes</span>
+                            <strong id="totalAgents">0</strong>
+                        </div>
+
+                    </article>
+
+                    <article class="agent-stat-card">
+
+                        <div class="agent-stat-icon green">✓</div>
+
+                        <div>
+                            <span>Agentes ativos</span>
+                            <strong id="activeAgents">0</strong>
+                        </div>
+
+                    </article>
+
+                    <article class="agent-stat-card">
+
+                        <div class="agent-stat-icon orange">◷</div>
+
+                        <div>
+                            <span>Agentes inativos</span>
+                            <strong id="inactiveAgents">0</strong>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- LISTAGEM -->
+
+                <section class="panel agents-management-panel">
+
+                    <div class="agents-list-header">
+
+                        <div>
+                            <h2>Seus agentes</h2>
+
+                            <p>
+                                Gerencie os assistentes de cada organização.
+                            </p>
+                        </div>
+
+                        <span class="agents-counter" id="agentsCounter">
+                            0 agentes
+                        </span>
+
+                    </div>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="agents-filters">
+
+                        <div class="agents-search">
+
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="agentSearch"
+                                placeholder="Pesquisar agente..."
+                                aria-label="Pesquisar agente"
+                            >
+
+                        </div>
+
+                        <select
+                            id="agentStatusFilter"
+                            aria-label="Filtrar por status"
+                        >
+                            <option value="all">Todos os status</option>
+                            <option value="active">Ativos</option>
+                            <option value="inactive">Inativos</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- TABELA -->
+
+                    <div class="agents-table-container">
+
+                        <table class="agents-management-table">
+
+                            <thead>
+                                <tr>
+                                    <th>AGENTE</th>
+                                    <th>EMPRESA</th>
+                                    <th>STATUS</th>
+                                    <th>CRIADO EM</th>
+                                    <th>AÇÕES</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="agentsTableBody">
+
+                                <!-- Os agentes serão carregados pelo Supabase -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ESTADO VAZIO -->
+
+                    <div class="agents-empty" id="agentsEmpty">
+
+                        <div class="agents-empty-icon">✧</div>
+
+                        <h3>Nenhum agente cadastrado</h3>
+
+                        <p>
+                            Você ainda não possui agentes de inteligência
+                            artificial cadastrados.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="agents-create-button"
+                            id="emptyCreateButton"
+                        >
+                            + Criar primeiro agente
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INFORMAÇÃO -->
+
+                <section class="agents-info-panel">
+
+                    <div class="agents-info-icon">✦</div>
+
+                    <div>
+                        <strong>Expanda a inteligência da sua empresa</strong>
+
+                        <p>
+                            Cada agente pode possuir instruções, conhecimentos
+                            e configurações próprias para atender às necessidades
+                            de cada organização.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- RODAPÉ -->
+
+                <footer class="dashboard-footer">
+
+                    <span>© 2026 FsAgente Platform</span>
+
+                    <span>Inteligência que conecta empresas.</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL DE CRIAÇÃO -->
+
+    <div class="agent-modal" id="agentModal" aria-hidden="true">
+
+        <div class="agent-modal-overlay" id="closeAgentOverlay"></div>
+
+        <div
+            class="agent-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="agentModalTitle"
+        >
+
+            <div class="agent-modal-header">
+
+                <div>
+                    <span class="section-label">CONFIGURAÇÃO</span>
+                    <h2 id="agentModalTitle">Criar novo agente</h2>
+                    <p>Configure os dados iniciais do seu assistente.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="agent-modal-close"
+                    id="closeAgentModal"
+                    aria-label="Fechar"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="agentForm">
+
+                <input type="hidden" id="agentId">
+
+                <div class="agent-form-group">
+
+                    <label for="agentName">Nome do agente</label>
+
+                    <input
+                        type="text"
+                        id="agentName"
+                        placeholder="Ex: Assistente Gorde"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="agent-form-group">
+
+                    <label for="agentOrganization">
+                        Empresa vinculada
+                    </label>
+
+                    <select id="agentOrganization" required>
+
+                        <option value="">Selecione uma empresa</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="agent-form-group">
+
+                    <label for="agentWelcome">
+                        Mensagem de boas-vindas
+                    </label>
+
+                    <textarea
+                        id="agentWelcome"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Olá! Como posso ajudar você?"
+                    >Olá! Como posso ajudar?</textarea>
+
+                </div>
+
+
+                <div class="agent-form-group">
+
+                    <label for="agentPrompt">
+                        Instruções do agente
+                    </label>
+
+                    <textarea
+                        id="agentPrompt"
+                        rows="5"
+                        placeholder="Descreva como o agente deve se comportar, responder e atender os clientes..."
+                    >Você é um assistente útil. Responda com base nas informações fornecidas.</textarea>
+
+                    <small>
+                        Defina a personalidade, as responsabilidades e
+                        as regras de atendimento do agente.
+                    </small>
+
+                </div>
+
+
+                <div class="agent-form-group agent-switch-group">
+
+                    <div>
+                        <label for="agentActive">Ativar agente</label>
+                        <small>Permite que o agente fique disponível para uso.</small>
+                    </div>
+
+                    <label class="agent-switch">
+                        <input
+                            type="checkbox"
+                            id="agentActive"
+                            checked
+                        >
+                        <span></span>
+                    </label>
+
+                </div>
+
+
+                <div class="agent-form-message" id="agentFormMessage"></div>
+
+
+                <div class="agent-modal-actions">
+
+                    <button
+                        type="button"
+                        class="agent-cancel-button"
+                        id="cancelAgentModal"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="agents-create-button"
+                        id="saveAgentButton"
+                    >
+                        Salvar agente
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../assets/js/supabase.js" defer></script>
+
+
+</body>
+</html>

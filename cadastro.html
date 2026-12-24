@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar conta | Fs Intelligence</title>
+
+    <meta
+        name="description"
+        content="Crie sua conta na Fs Intelligence e comece a utilizar agentes de inteligência artificial para sua empresa."
+    >
+
+    <link rel="stylesheet" href="assets/css/cadastro.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .register-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(124, 58, 237, 0.16),
+                    transparent 42%
+                ),
+                #09090d;
+            color: #ffffff;
+        }
+
+        .register-header {
+            width: 100%;
+            padding: 25px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .register-brand {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .register-brand span {
+            color: #a78bfa;
+        }
+
+        .register-header a.back-link {
+            color: #b4b4c2;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .register-header a.back-link:hover {
+            color: #ffffff;
+        }
+
+        .register-main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 460px;
+            padding: 38px;
+            background: rgba(19, 19, 28, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            font-size: 25px;
+        }
+
+        .register-heading h1 {
+            margin: 0 0 10px;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .register-heading p {
+            margin: 0;
+            color: #9999aa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .register-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .register-form label {
+            color: #dedee8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .register-form input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            outline: none;
+            border: 1px solid #30303e;
+            border-radius: 9px;
+            background: #101019;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .register-form input::placeholder {
+            color: #696979;
+        }
+
+        .register-form input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 5px;
+            border: none;
+            background: transparent;
+            color: #a78bfa;
+            font-family: inherit;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .register-button {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .register-button:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .register-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .register-message {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .register-message.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+        }
+
+        .register-message.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            color: #86efac;
+        }
+
+        .register-login {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            color: #9999aa;
+            font-size: 12px;
+        }
+
+        .register-login a {
+            color: #a78bfa;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-login a:hover {
+            text-decoration: underline;
+        }
+
+        .register-footer {
+            padding: 20px;
+            text-align: center;
+            color: #666675;
+            font-size: 11px;
+        }
+
+        @media (max-width: 520px) {
+            .register-header {
+                padding: 20px;
+            }
+
+            .register-container {
+                padding: 27px 21px;
+            }
+
+            .register-heading h1 {
+                font-size: 24px;
+            }
+
+            .register-main {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-page">
+
+        <header class="register-header">
+
+            <a href="index.html" class="register-brand">
+                Fs <span>Intelligence</span>
+            </a>
+
+            <a href="login.html" class="back-link">
+                Já tenho uma conta
+            </a>
+
+        </header>
+
+        <main class="register-main">
+
+            <section class="register-container">
+
+                <div class="register-heading">
+
+                    <div class="register-icon">
+                        ✦
+                    </div>
+
+                    <h1>Crie sua conta</h1>
+
+                    <p>
+                        Comece a utilizar inteligência artificial
+                        para transformar o atendimento da sua empresa.
+                    </p>
+
+                </div>
+
+                <form class="register-form" id="registerForm">
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Nome do responsável
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="companyName">
+                            Nome da empresa
+                        </label>
+
+                        <input
+                            type="text"
+                            id="companyName"
+                            name="companyName"
+                            placeholder="Digite o nome da sua empresa"
+                            autocomplete="organization"
+                            maxlength="120"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seuemail@empresa.com"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Senha
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Mínimo de 8 caracteres"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                            >
+                                Mostrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirmar senha
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Digite sua senha novamente"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="toggleConfirmPassword"
+                            >
+                                Mostrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="register-message"
+                        id="registerMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                    <button
+                        type="submit"
+                        class="register-button"
+                        id="registerButton"
+                    >
+                        Criar minha conta →
+                    </button>
+
+                </form>
+
+                <div class="register-login">
+                    Já possui cadastro?
+                    <a href="login.html">Entrar na plataforma</a>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="register-footer">
+            © 2026 Fs Intelligence. Todos os direitos reservados.
+        </footer>
+
+    </div>
+
+    <script>
+        function togglePasswordVisibility(inputId, buttonId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+
+            button.addEventListener("click", function () {
+                const isPassword = input.type === "password";
+
+                input.type = isPassword ? "text" : "password";
+                button.textContent = isPassword ? "Ocultar" : "Mostrar";
+            });
+        }
+
+        togglePasswordVisibility("password", "togglePassword");
+
+        togglePasswordVisibility(
+            "confirmPassword",
+            "toggleConfirmPassword"
+        );
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/cadastro.js"></script>
+
+</body>
+</html>
